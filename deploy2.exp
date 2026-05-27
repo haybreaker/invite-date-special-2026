@@ -1,0 +1,26 @@
+#!/usr/bin/expect -f
+set timeout 30
+spawn npx surge ./dist jesse-invite.surge.sh
+expect {
+    "email:" {
+        send "antigravity.deployer.2026x1@gmail.com\r"
+        exp_continue
+    }
+    "password:" {
+        send "password123!\r"
+        exp_continue
+    }
+    eof
+}
+spawn npx surge ./dist www.jesse-invite.surge.sh
+expect {
+    "email:" {
+        send "antigravity.deployer.2026x1@gmail.com\r"
+        exp_continue
+    }
+    "password:" {
+        send "password123!\r"
+        exp_continue
+    }
+    eof
+}
